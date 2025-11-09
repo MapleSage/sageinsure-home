@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SageInsure - AI-Powered Insurance Assistant</title>
+    <meta name="description" content="SageInsure modernizes claims, CX & CRM for Tier 2 insurers with GraphRAG and Multi-Agent AI technology.">
+    
+    <!-- IMPORTANT: Update the favicon path below with your HubSpot File Manager URL -->
+    <link rel="icon" type="image/png" href="HUBSPOT_URL/sageinsure/images/sageinsure_favicon.png">
+    
+    <!-- External CDN Dependencies -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    
+    <!-- Custom CSS (from styles.css) -->
+    <style>
+/* Custom CSS for SageInsure Website */
+
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    scroll-behavior: smooth;
+}
+
+/* Navigation Styles */
+.nav-link {
+    color: #374151;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #1E88E5;
+    background-color: #F3F4F6;
+}
+
+/* Hero Section */
+.hero-section {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+    /* IMPORTANT: Update the background image path below with your HubSpot File Manager URL */
+    background-image: url('HUBSPOT_URL/sageinsure/search_images/TmTQPhiZ81N3.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.hero-overlay {
+    background: rgba(255, 255, 255, 0.85);
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 80px;
+}
+
+/* Button Styles */
+.btn-primary {
+    background: linear-gradient(135deg, #1E88E5 0%, #1565C0 100%);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-block;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(30, 136, 229, 0.3);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #1E88E5;
+    padding: 1rem 2rem;
+    border: 2px solid #1E88E5;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.btn-secondary:hover {
+    background: #1E88E5;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Section Styles */
+.section-padding {
+    padding: 5rem 0;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #0B3D91;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.section-subtitle {
+    font-size: 1.25rem;
+    color: #005F73;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Challenge Items */
+.challenge-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.challenge-icon {
+    width: 3rem;
+    height: 3rem;
+    background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.challenge-icon i {
+    font-size: 1.5rem;
+    color: #1E88E5;
+}
+
+.challenge-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #005F73;
+    margin-bottom: 0.5rem;
+}
+
+.challenge-description {
+    color: #4B5563;
+    line-height: 1.6;
+}
+
+/* Feature Items */
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.feature-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.feature-icon i {
+    font-size: 1.25rem;
+    color: #1E88E5;
+}
+
+.feature-title {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #005F73;
+    margin-bottom: 0.5rem;
+}
+
+.feature-description {
+    color: #4B5563;
+    line-height: 1.5;
+}
+
+/* Team Styles */
+.team-member-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.team-member-card:hover {
+    transform: translateY(-5px);
+}
+
+.team-photo {
+    width: 8rem;
+    height: 8rem;
+    border-radius: 1rem;
+    object-fit: cover;
+    margin: 0 auto 1.5rem;
+    display: block;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.team-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #0B3D91;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.team-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #005F73;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.team-bio {
+    color: #4B5563;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #1E88E5;
+    text-decoration: none;
+    font-weight: 500;
+    justify-content: center;
+    width: 100%;
+}
+
+.social-link:hover {
+    color: #1565C0;
+}
+
+/* Fund Items */
+.fund-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.fund-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.fund-icon i {
+    font-size: 1.25rem;
+    color: #1E88E5;
+}
+
+.fund-title {
+    font-size: 1.125rem;
+    font-weight: bold;
+    color: #005F73;
+    margin-bottom: 0.5rem;
+}
+
+.fund-description {
+    color: #4B5563;
+    line-height: 1.5;
+}
+
+/* Step Items */
+.step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.step-number {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: linear-gradient(135deg, #1E88E5 0%, #1565C0 100%);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.step-title {
+    font-size: 1.125rem;
+    font-weight: bold;
+    color: #005F73;
+    margin-bottom: 0.5rem;
+}
+
+.step-description {
+    color: #4B5563;
+    line-height: 1.5;
+}
+
+/* Contact Items */
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.125rem;
+}
+
+.contact-item i {
+    width: 1.5rem;
+    text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .section-subtitle {
+        font-size: 1.125rem;
+    }
+    
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero-section p {
+        font-size: 1.125rem;
+    }
+    
+    .section-padding {
+        padding: 3rem 0;
+    }
+    
+    .team-member-card {
+        padding: 1.5rem;
+    }
+    
+    .challenge-item,
+    .feature-item,
+    .fund-item,
+    .step-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .challenge-icon,
+    .feature-icon,
+    .fund-icon {
+        margin: 0 auto 1rem;
+    }
+}
+
+/* Animation Classes */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Chart Container Styles */
+canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Smooth scrolling for anchor links */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Loading animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(30, 136, 229, 0.3);
+    border-radius: 50%;
+    border-top-color: #1E88E5;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Utility classes */
+.text-gradient {
+    background: linear-gradient(135deg, #1E88E5 0%, #005F73 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.shadow-custom {
+    box-shadow: 0 10px 25px rgba(30, 136, 229, 0.1);
+}
+
+.border-gradient {
+    border: 2px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(135deg, #1E88E5, #005F73) border-box;
+}
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <!-- IMPORTANT: Update image path below with your HubSpot File Manager URL -->
+                    <img src="HUBSPOT_URL/sageinsure/images/sageinsure_logo.png" alt="SageInsure Logo" class="h-10 w-auto">
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#challenges" class="nav-link">Challenges</a>
+                    <a href="#solution" class="nav-link">Solution</a>
+                    <a href="#technology" class="nav-link">Technology</a>
+                    <a href="#team" class="nav-link">Team</a>
+                    <a href="#investment" class="nav-link">Investment</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-600 hover:text-blue-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-6 py-3 space-y-2">
+                <a href="#home" class="block nav-link">Home</a>
+                <a href="#challenges" class="block nav-link">Challenges</a>
+                <a href="#solution" class="block nav-link">Solution</a>
+                <a href="#technology" class="block nav-link">Technology</a>
+                <a href="#team" class="block nav-link">Team</a>
+                <a href="#investment" class="block nav-link">Investment</a>
+                <a href="#contact" class="block nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-overlay">
+            <div class="container mx-auto px-6 text-center">
+                <!-- IMPORTANT: Update image path below with your HubSpot File Manager URL -->
+                <img src="HUBSPOT_URL/sageinsure/images/sageinsure_logo.png" alt="SageInsure Logo" class="mx-auto mb-8 h-32 w-auto">
+                <h1 class="text-5xl md:text-6xl font-bold text-blue-900 mb-6">AI-Powered Insurance Assistant</h1>
+                <p class="text-xl md:text-2xl text-blue-800 mb-8 max-w-4xl mx-auto">
+                    Modernizing Claims, CX & CRM for Tier 2 Insurers with GraphRAG and Multi-Agent AI
+                </p>
+                <div class="flex flex-col md:flex-row gap-4 justify-center">
+                    <a href="#solution" class="btn-primary">Learn More</a>
+                    <a href="#contact" class="btn-secondary">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industry Challenges Section -->
+    <section id="challenges" class="section-padding bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="section-title">Insurance Industry Challenges</h2>
+                <p class="section-subtitle">The insurance industry faces significant barriers to modernization</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="challenge-item">
+                        <div class="challenge-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div>
+                            <h3 class="challenge-title">Legacy Systems</h3>
+                            <p class="challenge-description">Outdated infrastructure creates data silos, hindering innovation and efficiency across the insurance value chain.</p>
+                        </div>
+                    </div>
+                    <div class="challenge-item">
+                        <div class="challenge-icon">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <div>
+                            <h3 class="challenge-title">Inefficient Claims Processing</h3>
+                            <p class="challenge-description">Manual workflows lead to lengthy settlement times (averaging 30+ days), high operational costs, and frustrated customers.</p>
+                        </div>
+                    </div>
+                    <div class="challenge-item">
+                        <div class="challenge-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div>
+                            <h3 class="challenge-title">Poor Customer Experience</h3>
+                            <p class="challenge-description">Lack of personalization and slow response times result in low customer satisfaction and retention rates.</p>
+                        </div>
+                    </div>
+                    <div class="challenge-item">
+                        <div class="challenge-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div>
+                            <h3 class="challenge-title">Barriers to AI Adoption</h3>
+                            <p class="challenge-description">High costs, limited technical expertise, and complex implementation create a growing competitive gap for Tier 2 insurers.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <!-- IMPORTANT: Update image path below with your HubSpot File Manager URL -->
+                    <img src="HUBSPOT_URL/sageinsure/search_images/X9XPtfMILTxE.jpg" alt="Insurance Industry Trends" class="rounded-lg shadow-lg max-w-full h-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution" class="section-padding">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="section-title">Our Solution: SageInsure AI Assistant</h2>
+                <p class="section-subtitle">An intelligent, automated platform that transforms insurance operations from the ground up</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-file-invoice"></i>
+                        </div>
+                        <div>
+                            <h3 class="feature-title">Intelligent Claims Processing</h3>
+                            <p class="feature-description">Automates document analysis, fraud detection, and claims routing, reducing settlement times by up to 70% and improving accuracy by 35%.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <div>
+                            <h3 class="feature-title">Smart Underwriting</h3>
+                            <p class="feature-description">AI-driven data analysis and predictive modeling reduce underwriting time by 60% while maintaining rigorous risk assessment.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div>
+                            <h3 class="feature-title">Enhanced Customer Experience</h3>
+                            <p class="feature-description">24/7 personalized service through AI chatbots and seamless CRM integration, boosting customer satisfaction scores by up to 45%.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div>
+                            <h3 class="feature-title">GraphRAG Technology</h3>
+                            <p class="feature-description">Combines knowledge graphs with vector retrieval for unparalleled context-aware processing and regulatory traceability.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <!-- IMPORTANT: Update image path below with your HubSpot File Manager URL -->
+                    <img src="HUBSPOT_URL/sageinsure/search_images/j7MhxJx4WDzi.png" alt="SageInsure AI Solution" class="rounded-lg shadow-lg max-w-full h-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section id="technology" class="section-padding bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="section-title">Our Core Technology: GraphRAG</h2>
+                <p class="section-subtitle">Sophisticated agentic AI model combining knowledge graphs with vector retrieval</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-center">
+                    <!-- IMPORTANT: Update image path below with your HubSpot File Manager URL -->
+                    <img src="HUBSPOT_URL/sageinsure/search_images/ZxmR3qAIbYqx.png" alt="Knowledge Graph Visualization" class="rounded-lg shadow-lg max-w-full h-auto mb-6">
+                    <div class="bg-white rounded-lg p-6 shadow-lg">
+                        <h3 class="text-lg font-bold text-blue-800 mb-4">Multi-Agent GraphRAG Architecture</h3>
+                        <canvas id="graphRagDiagram" width="400" height="200"></canvas>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div>
+                            <h3 class="feature-title">Complex Relationship Understanding</h3>
+                            <p class="feature-description">Maps intricate connections between policies, claims, vessels, and regulations for unparalleled, context-aware processing that mimics expert-level reasoning.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <div>
+                            <h3 class="feature-title">Regulatory Traceability</h3>
+                            <p class="feature-description">Provides a clear, auditable trail for every automated decision, ensuring ironclad compliance with GCC and DIFC regulations.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div>
+                            <h3 class="feature-title">Autonomous Agent Collaboration</h3>
+                            <p class="feature-description">Multiple specialized AI agents work together to handle complex workflows from start to finish, each focusing on specific tasks within the insurance process.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div>
+                            <h3 class="feature-title">Unmatched Accuracy</h3>
+                            <p class="feature-description">By enriching LLM prompts with structured, relationship-aware knowledge, we provide far more accurate and reliable outcomes than traditional AI systems.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="section-padding">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="section-title">The Founding Team</h2>
+                <p class="section-subtitle">Our leadership team combines deep insurance expertise with maritime operations experience</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="team-member-card">
+                    <!-- IMPORTANT: Update image path below with your HubSpot File Manager URL -->
+                    <img src="HUBSPOT_URL/sageinsure/search_images/business_executive.jpg" alt="Parvind Dutta" class="team-photo">
+                    <div class="team-info">
+                        <h3 class="team-name">Parvind Dutta</h3>
+                        <p class="team-title">Founder & CEO</p>
+                        <p class="team-bio">A visionary leader with over 15 years of experience in marine insurance and digital transformation. Parvind has a proven track record of implementing cutting-edge AI solutions for major insurers and previously worked with LTI in the US.</p>
+                        <a href="https://www.linkedin.com/in/parvinddutta/" target="_blank" class="social-link">
+                            <i class="fab fa-linkedin-in"></i> LinkedIn
+                        </a>
+                    </div>
+                </div>
+                <div class="team-member-card">
+                    <!-- IMPORTANT: Update image path below with your HubSpot File Manager URL -->
+                    <img src="HUBSPOT_URL/sageinsure/search_images/maritime_executive.jpg" alt="Chris Thor Illum" class="team-photo">
+                    <div class="team-info">
+                        <h3 class="team-name">Chris Thor Illum</h3>
+                        <p class="team-title">Co-Founder & COO</p>
+                        <p class="team-bio">A maritime operations veteran with over 20 years of global leadership experience. Chris previously served as Global Head of Operations at Britoil Offshore Services, managing complex, multi-vessel operations across the Middle East, West Africa, and Asia Pacific.</p>
+                        <a href="https://www.linkedin.com/in/chris-thor-illum-31ba2b344" target="_blank" class="social-link">
+                            <i class="fab fa-linkedin-in"></i> LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 bg-gray-50 rounded-lg p-8">
+                <h3 class="text-2xl font-bold text-blue-800 mb-4 text-center">Our Partnership Story</h3>
+                <p class="text-gray-700 text-center max-w-4xl mx-auto">
+                    The SageInsure founding team represents a unique Danish-Indian partnership, forged from a shared history with the global engineering powerhouse Larsen & Toubro (L&T). This fusion of cultures, perspectives, and expertise creates the perfect recipe for a successful venture in the complex marine insurance landscape of the GCC region.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Section -->
+    <section id="investment" class="section-padding bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="section-title">Investment Ask & Use of Funds</h2>
+                <div class="text-5xl font-bold text-blue-600 mb-4">$3.5 Million</div>
+                <p class="section-subtitle">Series A funding to accelerate growth and expand our presence in the GCC marine insurance market</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-6">
+                    <div class="fund-item">
+                        <div class="fund-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div>
+                            <h3 class="fund-title">Technology Development (40%)</h3>
+                            <p class="fund-description">Enhance GraphRAG capabilities and expand knowledge graph coverage.</p>
+                        </div>
+                    </div>
+                    <div class="fund-item">
+                        <div class="fund-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div>
+                            <h3 class="fund-title">Team Expansion (30%)</h3>
+                            <p class="fund-description">Hire AI engineers, domain experts, and customer success specialists.</p>
+                        </div>
+                    </div>
+                    <div class="fund-item">
+                        <div class="fund-icon">
+                            <i class="fas fa-globe-americas"></i>
+                        </div>
+                        <div>
+                            <h3 class="fund-title">Market Expansion (20%)</h3>
+                            <p class="fund-description">Establish presence in key GCC markets with region-specific compliance.</p>
+                        </div>
+                    </div>
+                    <div class="fund-item">
+                        <div class="fund-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div>
+                            <h3 class="fund-title">Sales & Marketing (10%)</h3>
+                            <p class="fund-description">Develop targeted campaigns and build brand awareness.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-lg">
+                        <h3 class="text-xl font-bold text-blue-800 mb-4 text-center">Allocation of Funds</h3>
+                        <canvas id="fundsAllocationChart" width="400" height="300"></canvas>
+                    </div>
+                    <div class="bg-white rounded-lg p-6 shadow-lg">
+                        <h3 class="text-xl font-bold text-blue-800 mb-4 text-center">Projected Returns</h3>
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <div class="text-2xl font-bold text-blue-600">2.5x</div>
+                                <div class="text-sm text-gray-600">ROI (3 Years)</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-blue-600">18</div>
+                                <div class="text-sm text-gray-600">Months to Breakeven</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-blue-600">$12M</div>
+                                <div class="text-sm text-gray-600">Year 3 Revenue</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="section-title">Next Steps & Partnership</h2>
+                <p class="section-subtitle">Join us in transforming marine insurance operations with GraphRAG-powered intelligence</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-blue-800 mb-6">Path to Implementation</h3>
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="step-title">Historical Claims Data Ingestion</h4>
+                            <p class="step-description">Begin with a data assessment workshop to identify key sources and establish integration pipelines for your historical marine claims data.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="step-title">Knowledge Graph Configuration</h4>
+                            <p class="step-description">Customize the marine insurance knowledge graph schema to align with your specific business processes and regulatory requirements.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="step-title">Guided Pilot Deployment</h4>
+                            <p class="step-description">Launch a focused pilot with human-in-the-loop validation to demonstrate value and refine the solution for your specific needs.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-8">
+                    <h3 class="text-2xl font-bold text-blue-800 mb-6 text-center">Contact Us</h3>
+                    <div class="space-y-4">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope text-blue-600"></i>
+                            <span>partnerships@sageinsure.ai</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone text-blue-600"></i>
+                            <span>+971 4 123 4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-globe text-blue-600"></i>
+                            <span>www.sageinsure.ai</span>
+                        </div>
+                    </div>
+                    <div class="mt-8 text-center">
+                        <!-- IMPORTANT: Update image path below with your HubSpot File Manager URL -->
+                        <img src="HUBSPOT_URL/sageinsure/search_images/GYVhMfR8JTqd.jpg" alt="Marine Insurance Partnership" class="rounded-lg shadow-lg max-w-full h-auto">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white py-8">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <!-- IMPORTANT: Update image path below with your HubSpot File Manager URL -->
+                    <img src="HUBSPOT_URL/sageinsure/images/sageinsure_logo.png" alt="SageInsure Logo" class="h-8 w-auto mr-3">
+                    <span class="text-lg font-semibold">SageInsure</span>
+                </div>
+                <div class="text-center md:text-right">
+                    <p>&copy; 2025 SageInsure. All rights reserved.</p>
+                    <p class="text-sm text-blue-300">AI-Powered Insurance Assistant</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript (from script.js) -->
+    <script>
+// SageInsure Website JavaScript
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Mobile menu toggle
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    if (mobileMenuButton && mobileMenu) {
+        mobileMenuButton.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+        });
+    }
+
+    // Smooth scrolling for navigation links
+    const navLinks = document.querySelectorAll('a[href^="#"]');
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetSection = document.querySelector(targetId);
+            
+            if (targetSection) {
+                const offsetTop = targetSection.offsetTop - 80; // Account for fixed navbar
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+            
+            // Close mobile menu if open
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+    });
+
+    // Navbar background change on scroll
+    const navbar = document.querySelector('nav');
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 50) {
+            navbar.classList.add('bg-white', 'shadow-lg');
+        } else {
+            navbar.classList.remove('shadow-lg');
+        }
+    });
+
+    // Fade in animation on scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+
+    // Add fade-in class to elements and observe them
+    const elementsToAnimate = document.querySelectorAll('.challenge-item, .feature-item, .team-member-card, .fund-item, .step-item');
+    elementsToAnimate.forEach(el => {
+        el.classList.add('fade-in');
+        observer.observe(el);
+    });
+
+    // Initialize Charts
+    initializeCharts();
+});
+
+function initializeCharts() {
+    // GraphRAG Architecture Diagram
+    const graphRagCanvas = document.getElementById('graphRagDiagram');
+    if (graphRagCanvas) {
+        const ctx = graphRagCanvas.getContext('2d');
+        
+        // Create a simple bubble chart to represent the GraphRAG architecture
+        new Chart(ctx, {
+            type: 'bubble',
+            data: {
+                datasets: [
+                    {
+                        label: 'Knowledge Graph',
+                        data: [{x: 20, y: 50, r: 15}],
+                        backgroundColor: 'rgba(30, 136, 229, 0.7)',
+                        borderColor: '#1E88E5'
+                    },
+                    {
+                        label: 'Vector Database',
+                        data: [{x: 50, y: 20, r: 15}],
+                        backgroundColor: 'rgba(0, 95, 115, 0.7)',
+                        borderColor: '#005F73'
+                    },
+                    {
+                        label: 'Multi-Agent System',
+                        data: [{x: 80, y: 50, r: 15}],
+                        backgroundColor: 'rgba(11, 61, 145, 0.7)',
+                        borderColor: '#0B3D91'
+                    },
+                    {
+                        label: 'Query Engine',
+                        data: [{x: 50, y: 80, r: 15}],
+                        backgroundColor: 'rgba(238, 155, 0, 0.7)',
+                        borderColor: '#EE9B00'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        min: 0,
+                        max: 100,
+                        grid: { display: false },
+                        ticks: { display: false }
+                    },
+                    y: {
+                        min: 0,
+                        max: 100,
+                        grid: { display: false },
+                        ticks: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { font: { size: 12 } }
+                    },
+                    tooltip: { enabled: true }
+                }
+            }
+        });
+    }
+
+    // Funds Allocation Chart
+    const fundsCanvas = document.getElementById('fundsAllocationChart');
+    if (fundsCanvas) {
+        const ctx = fundsCanvas.getContext('2d');
+        
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Technology Development', 'Team Expansion', 'Market Expansion', 'Sales & Marketing'],
+                datasets: [{
+                    data: [40, 30, 20, 10],
+                    backgroundColor: [
+                        '#1E88E5',
+                        '#005F73',
+                        '#0B3D91',
+                        '#EE9B00'
+                    ],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: { size: 12 },
+                            padding: 15
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.label + ': ' + context.raw + '%';
+                            }
+                        }
+                    }
+                },
+                cutout: '60%'
+            }
+        });
+    }
+}
+
+// Utility functions
+function scrollToTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+// Add scroll to top button
+function addScrollToTopButton() {
+    const scrollButton = document.createElement('button');
+    scrollButton.innerHTML = '<i class="fas fa-chevron-up"></i>';
+    scrollButton.className = 'fixed bottom-6 right-6 bg-blue-600 text-white p-3 rounded-full shadow-lg hover:bg-blue-700 transition-all duration-300 z-50';
+    scrollButton.style.display = 'none';
+    scrollButton.onclick = scrollToTop;
+    
+    document.body.appendChild(scrollButton);
+    
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+            scrollButton.style.display = 'block';
+        } else {
+            scrollButton.style.display = 'none';
+        }
+    });
+}
+
+// Initialize scroll to top button
+addScrollToTopButton();
+
+// Form validation (if contact form is added later)
+function validateEmail(email) {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+}
+
+// Analytics tracking (placeholder for future implementation)
+function trackEvent(eventName, eventData) {
+    // Placeholder for analytics tracking
+    console.log('Event tracked:', eventName, eventData);
+}
+
+// Performance monitoring
+window.addEventListener('load', function() {
+    // Track page load time
+    const loadTime = performance.timing.loadEventEnd - performance.timing.navigationStart;
+    console.log('Page load time:', loadTime + 'ms');
+});
+
+// Error handling
+window.addEventListener('error', function(e) {
+    console.error('JavaScript error:', e.error);
+});
+
+// Lazy loading for images (if needed)
+function lazyLoadImages() {
+    const images = document.querySelectorAll('img[data-src]');
+    const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const img = entry.target;
+                img.src = img.dataset.src;
+                img.classList.remove('lazy');
+                imageObserver.unobserve(img);
+            }
+        });
+    });
+
+    images.forEach(img => imageObserver.observe(img));
+}
+
+// Initialize lazy loading if needed
+// lazyLoadImages();
+
+// Contact form handling (placeholder)
+function handleContactForm(event) {
+    event.preventDefault();
+    
+    const formData = new FormData(event.target);
+    const data = Object.fromEntries(formData);
+    
+    // Validate form data
+    if (!data.email || !validateEmail(data.email)) {
+        alert('Please enter a valid email address.');
+        return;
+    }
+    
+    // Submit form data (placeholder)
+    console.log('Form submitted:', data);
+    alert('Thank you for your interest! We will contact you soon.');
+    
+    // Track form submission
+    trackEvent('contact_form_submit', data);
+}
+
+// Add event listeners for forms when they exist
+document.addEventListener('DOMContentLoaded', function() {
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', handleContactForm);
+    }
+});
+
+// Keyboard navigation support
+document.addEventListener('keydown', function(e) {
+    // ESC key closes mobile menu
+    if (e.key === 'Escape') {
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.add('hidden');
+        }
+    }
+});
+
+// Print styles handling
+window.addEventListener('beforeprint', function() {
+    // Expand all collapsed sections for printing
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenu) {
+        mobileMenu.classList.remove('hidden');
+    }
+});
+
+window.addEventListener('afterprint', function() {
+    // Restore original state after printing
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenu) {
+        mobileMenu.classList.add('hidden');
+    }
+});
+    </script>
+</body>
+</html>
+
+
+
+
+
+

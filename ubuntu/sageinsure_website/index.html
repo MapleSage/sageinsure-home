@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SageInsure - AI-Powered Insurance Assistant</title>
+    <meta name="description" content="SageInsure modernizes claims, CX & CRM for Tier 2 insurers with GraphRAG and Multi-Agent AI technology.">
+    <link rel="icon" type="image/png" href="./images/sageinsure_favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <img src="./images/sageinsure_logo.png" alt="SageInsure Logo" class="h-10 w-auto">
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#challenges" class="nav-link">Challenges</a>
+                    <a href="#solution" class="nav-link">Solution</a>
+                    <a href="#technology" class="nav-link">Technology</a>
+                    <a href="#team" class="nav-link">Team</a>
+                    <a href="#investment" class="nav-link">Investment</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-600 hover:text-blue-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-6 py-3 space-y-2">
+                <a href="#home" class="block nav-link">Home</a>
+                <a href="#challenges" class="block nav-link">Challenges</a>
+                <a href="#solution" class="block nav-link">Solution</a>
+                <a href="#technology" class="block nav-link">Technology</a>
+                <a href="#team" class="block nav-link">Team</a>
+                <a href="#investment" class="block nav-link">Investment</a>
+                <a href="#contact" class="block nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-overlay">
+            <div class="container mx-auto px-6 text-center">
+                <img src="./images/sageinsure_logo.png" alt="SageInsure Logo" class="mx-auto mb-8 h-32 w-auto">
+                <h1 class="text-5xl md:text-6xl font-bold text-blue-900 mb-6">AI-Powered Insurance Assistant</h1>
+                <p class="text-xl md:text-2xl text-blue-800 mb-8 max-w-4xl mx-auto">
+                    Modernizing Claims, CX & CRM for Tier 2 Insurers with GraphRAG and Multi-Agent AI
+                </p>
+                <div class="flex flex-col md:flex-row gap-4 justify-center">
+                    <a href="#solution" class="btn-primary">Learn More</a>
+                    <a href="#contact" class="btn-secondary">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industry Challenges Section -->
+    <section id="challenges" class="section-padding bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="section-title">Insurance Industry Challenges</h2>
+                <p class="section-subtitle">The insurance industry faces significant barriers to modernization</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="challenge-item">
+                        <div class="challenge-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div>
+                            <h3 class="challenge-title">Legacy Systems</h3>
+                            <p class="challenge-description">Outdated infrastructure creates data silos, hindering innovation and efficiency across the insurance value chain.</p>
+                        </div>
+                    </div>
+                    <div class="challenge-item">
+                        <div class="challenge-icon">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <div>
+                            <h3 class="challenge-title">Inefficient Claims Processing</h3>
+                            <p class="challenge-description">Manual workflows lead to lengthy settlement times (averaging 30+ days), high operational costs, and frustrated customers.</p>
+                        </div>
+                    </div>
+                    <div class="challenge-item">
+                        <div class="challenge-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div>
+                            <h3 class="challenge-title">Poor Customer Experience</h3>
+                            <p class="challenge-description">Lack of personalization and slow response times result in low customer satisfaction and retention rates.</p>
+                        </div>
+                    </div>
+                    <div class="challenge-item">
+                        <div class="challenge-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div>
+                            <h3 class="challenge-title">Barriers to AI Adoption</h3>
+                            <p class="challenge-description">High costs, limited technical expertise, and complex implementation create a growing competitive gap for Tier 2 insurers.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <img src="./search_images/X9XPtfMILTxE.jpg" alt="Insurance Industry Trends" class="rounded-lg shadow-lg max-w-full h-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution" class="section-padding">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="section-title">Our Solution: SageInsure AI Assistant</h2>
+                <p class="section-subtitle">An intelligent, automated platform that transforms insurance operations from the ground up</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-file-invoice"></i>
+                        </div>
+                        <div>
+                            <h3 class="feature-title">Intelligent Claims Processing</h3>
+                            <p class="feature-description">Automates document analysis, fraud detection, and claims routing, reducing settlement times by up to 70% and improving accuracy by 35%.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <div>
+                            <h3 class="feature-title">Smart Underwriting</h3>
+                            <p class="feature-description">AI-driven data analysis and predictive modeling reduce underwriting time by 60% while maintaining rigorous risk assessment.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div>
+                            <h3 class="feature-title">Enhanced Customer Experience</h3>
+                            <p class="feature-description">24/7 personalized service through AI chatbots and seamless CRM integration, boosting customer satisfaction scores by up to 45%.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div>
+                            <h3 class="feature-title">GraphRAG Technology</h3>
+                            <p class="feature-description">Combines knowledge graphs with vector retrieval for unparalleled context-aware processing and regulatory traceability.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <img src="./search_images/j7MhxJx4WDzi.png" alt="SageInsure AI Solution" class="rounded-lg shadow-lg max-w-full h-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section id="technology" class="section-padding bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="section-title">Our Core Technology: GraphRAG</h2>
+                <p class="section-subtitle">Sophisticated agentic AI model combining knowledge graphs with vector retrieval</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-center">
+                    <img src="./search_images/ZxmR3qAIbYqx.png" alt="Knowledge Graph Visualization" class="rounded-lg shadow-lg max-w-full h-auto mb-6">
+                    <div class="bg-white rounded-lg p-6 shadow-lg">
+                        <h3 class="text-lg font-bold text-blue-800 mb-4">Multi-Agent GraphRAG Architecture</h3>
+                        <canvas id="graphRagDiagram" width="400" height="200"></canvas>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div>
+                            <h3 class="feature-title">Complex Relationship Understanding</h3>
+                            <p class="feature-description">Maps intricate connections between policies, claims, vessels, and regulations for unparalleled, context-aware processing that mimics expert-level reasoning.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <div>
+                            <h3 class="feature-title">Regulatory Traceability</h3>
+                            <p class="feature-description">Provides a clear, auditable trail for every automated decision, ensuring ironclad compliance with GCC and DIFC regulations.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div>
+                            <h3 class="feature-title">Autonomous Agent Collaboration</h3>
+                            <p class="feature-description">Multiple specialized AI agents work together to handle complex workflows from start to finish, each focusing on specific tasks within the insurance process.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div>
+                            <h3 class="feature-title">Unmatched Accuracy</h3>
+                            <p class="feature-description">By enriching LLM prompts with structured, relationship-aware knowledge, we provide far more accurate and reliable outcomes than traditional AI systems.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="section-padding">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="section-title">The Founding Team</h2>
+                <p class="section-subtitle">Our leadership team combines deep insurance expertise with maritime operations experience</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="team-member-card">
+                    <img src="./search_images/business_executive.jpg" alt="Parvind Dutta" class="team-photo">
+                    <div class="team-info">
+                        <h3 class="team-name">Parvind Dutta</h3>
+                        <p class="team-title">Founder & CEO</p>
+                        <p class="team-bio">A visionary leader with over 15 years of experience in marine insurance and digital transformation. Parvind has a proven track record of implementing cutting-edge AI solutions for major insurers and previously worked with LTI in the US.</p>
+                        <a href="https://www.linkedin.com/in/parvinddutta/" target="_blank" class="social-link">
+                            <i class="fab fa-linkedin-in"></i> LinkedIn
+                        </a>
+                    </div>
+                </div>
+                <div class="team-member-card">
+                    <img src="./search_images/maritime_executive.jpg" alt="Chris Thor Illum" class="team-photo">
+                    <div class="team-info">
+                        <h3 class="team-name">Chris Thor Illum</h3>
+                        <p class="team-title">Co-Founder & COO</p>
+                        <p class="team-bio">A maritime operations veteran with over 20 years of global leadership experience. Chris previously served as Global Head of Operations at Britoil Offshore Services, managing complex, multi-vessel operations across the Middle East, West Africa, and Asia Pacific.</p>
+                        <a href="https://www.linkedin.com/in/chris-thor-illum-31ba2b344" target="_blank" class="social-link">
+                            <i class="fab fa-linkedin-in"></i> LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 bg-gray-50 rounded-lg p-8">
+                <h3 class="text-2xl font-bold text-blue-800 mb-4 text-center">Our Partnership Story</h3>
+                <p class="text-gray-700 text-center max-w-4xl mx-auto">
+                    The SageInsure founding team represents a unique Danish-Indian partnership, forged from a shared history with the global engineering powerhouse Larsen & Toubro (L&T). This fusion of cultures, perspectives, and expertise creates the perfect recipe for a successful venture in the complex marine insurance landscape of the GCC region.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Section -->
+    <section id="investment" class="section-padding bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="section-title">Investment Ask & Use of Funds</h2>
+                <div class="text-5xl font-bold text-blue-600 mb-4">$3.5 Million</div>
+                <p class="section-subtitle">Series A funding to accelerate growth and expand our presence in the GCC marine insurance market</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-6">
+                    <div class="fund-item">
+                        <div class="fund-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div>
+                            <h3 class="fund-title">Technology Development (40%)</h3>
+                            <p class="fund-description">Enhance GraphRAG capabilities and expand knowledge graph coverage.</p>
+                        </div>
+                    </div>
+                    <div class="fund-item">
+                        <div class="fund-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div>
+                            <h3 class="fund-title">Team Expansion (30%)</h3>
+                            <p class="fund-description">Hire AI engineers, domain experts, and customer success specialists.</p>
+                        </div>
+                    </div>
+                    <div class="fund-item">
+                        <div class="fund-icon">
+                            <i class="fas fa-globe-americas"></i>
+                        </div>
+                        <div>
+                            <h3 class="fund-title">Market Expansion (20%)</h3>
+                            <p class="fund-description">Establish presence in key GCC markets with region-specific compliance.</p>
+                        </div>
+                    </div>
+                    <div class="fund-item">
+                        <div class="fund-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div>
+                            <h3 class="fund-title">Sales & Marketing (10%)</h3>
+                            <p class="fund-description">Develop targeted campaigns and build brand awareness.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-lg">
+                        <h3 class="text-xl font-bold text-blue-800 mb-4 text-center">Allocation of Funds</h3>
+                        <canvas id="fundsAllocationChart" width="400" height="300"></canvas>
+                    </div>
+                    <div class="bg-white rounded-lg p-6 shadow-lg">
+                        <h3 class="text-xl font-bold text-blue-800 mb-4 text-center">Projected Returns</h3>
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <div class="text-2xl font-bold text-blue-600">2.5x</div>
+                                <div class="text-sm text-gray-600">ROI (3 Years)</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-blue-600">18</div>
+                                <div class="text-sm text-gray-600">Months to Breakeven</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-blue-600">$12M</div>
+                                <div class="text-sm text-gray-600">Year 3 Revenue</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="section-title">Next Steps & Partnership</h2>
+                <p class="section-subtitle">Join us in transforming marine insurance operations with GraphRAG-powered intelligence</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-blue-800 mb-6">Path to Implementation</h3>
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 class="step-title">Historical Claims Data Ingestion</h4>
+                            <p class="step-description">Begin with a data assessment workshop to identify key sources and establish integration pipelines for your historical marine claims data.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 class="step-title">Knowledge Graph Configuration</h4>
+                            <p class="step-description">Customize the marine insurance knowledge graph schema to align with your specific business processes and regulatory requirements.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 class="step-title">Guided Pilot Deployment</h4>
+                            <p class="step-description">Launch a focused pilot with human-in-the-loop validation to demonstrate value and refine the solution for your specific needs.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-8">
+                    <h3 class="text-2xl font-bold text-blue-800 mb-6 text-center">Contact Us</h3>
+                    <div class="space-y-4">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope text-blue-600"></i>
+                            <span>partnerships@sageinsure.ai</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone text-blue-600"></i>
+                            <span>+971 4 123 4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-globe text-blue-600"></i>
+                            <span>www.sageinsure.ai</span>
+                        </div>
+                    </div>
+                    <div class="mt-8 text-center">
+                        <img src="./search_images/GYVhMfR8JTqd.jpg" alt="Marine Insurance Partnership" class="rounded-lg shadow-lg max-w-full h-auto">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white py-8">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <img src="./images/sageinsure_logo.png" alt="SageInsure Logo" class="h-8 w-auto mr-3">
+                    <span class="text-lg font-semibold">SageInsure</span>
+                </div>
+                <div class="text-center md:text-right">
+                    <p>&copy; 2025 SageInsure. All rights reserved.</p>
+                    <p class="text-sm text-blue-300">AI-Powered Insurance Assistant</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+</html>
+
